@@ -1,9 +1,9 @@
 import type { User } from "@prisma/client";
-import { hashPassword } from "../lib/password";
+import { comparePassword, hashPassword } from "../lib/password";
 import { signToken } from "../lib/jwt";
 import { HttpError } from "../middleware/errorHandler";
 import { createUser, findUserByEmail } from "../repositories/user.repository";
-import type { RegisterInput } from "../schemas/auth.schema";
+import type { LoginInput, RegisterInput } from "../schemas/auth.schema";
 
 export type PublicUser = Pick<User, "id" | "name" | "email" | "role">;
 
@@ -23,5 +23,16 @@ export async function register(
     email: input.email,
     password: await hashPassword(input.password),
   });
+  return { user: toPublicUser(user), token: signToken(user.id, user.role) };
+}
+
+export async function login(
+  input: LoginInput,
+): Promise<{ user: PublicUser; token: string }> {
+  // One generic message for both cases: never hint which field was wrong.
+  const user = await findUserByEmail(input.email);
+  if (!user || !(await comparePassword(input.password, user.password))) {
+    throw new HttpError(401, "Invalid email or password");
+  }
   return { user: toPublicUser(user), token: signToken(user.id, user.role) };
 }
