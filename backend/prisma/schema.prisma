@@ -1,0 +1,63 @@
+// backend/prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BookingStatus {
+  confirmed
+  cancelled
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  password  String    // bcryptjs hash, never plain text, never returned
+  role      Role      @default(USER)
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Event {
+  id             String    @id @default(cuid())
+  eventCode      String    @unique
+  name           String
+  venue          String
+  category       String    // concert, conference, sports, theatre
+  dateTime       DateTime
+  ticketPrice    Int       // price in rupees, whole rupees only, no paise
+  seatsAvailable Int
+  bookings       Booking[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([dateTime])
+  @@index([category])
+}
+
+model Booking {
+  id         String        @id @default(cuid())
+  user       User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  userId     String
+  event      Event         @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  eventId    String
+  tickets    Int
+  totalPrice Int           // ticketPrice at booking time * tickets, frozen
+  status     BookingStatus @default(confirmed)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([eventId])
+}

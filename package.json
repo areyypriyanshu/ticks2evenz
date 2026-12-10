@@ -1,0 +1,19 @@
+{
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "@eslint/js": "^9.0.0",
+    "typescript-eslint": "^8.0.0"
+  },
+  "name": "event-ticket-booking",
+  "packageManager": "pnpm@10.34.9",
+  "private": true,
+  "scripts": {
+    "dev:backend": "pnpm --filter backend dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "format": "prettier --write .",
+    "lint": "eslint backend/src frontend/src",
+    "test": "pnpm --filter backend test"
+  },
+  "version": "0.1.0"
+}
