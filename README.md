@@ -24,8 +24,8 @@ Pinned: pnpm 10.34.9, Node.js 22 LTS (22.24.0 on the build machine).
 
 ```bash
 # Backend, with the database
-pnpm --filter backend prisma migrate dev
-pnpm --filter backend prisma db seed
+pnpm --filter backend exec prisma migrate dev
+pnpm --filter backend exec prisma db seed
 pnpm --filter backend dev
 
 # Frontend, in a second terminal

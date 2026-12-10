@@ -67,11 +67,36 @@ documented in the architecture notes, not introduced here. No rate limiting
 - No admin-form screenshot was captured (the admin flows were verified
   through the live API; the headless Chrome binary on this machine refuses
   to start, "Hatch WebGL domain policy is required for browser startup").
-- Fresh-clone check on this VM is blocked by the pnpm lockfile EPERM quirk
-  (`pnpm install` on the `/home/hatch` overlay fails writing
-  `pnpm-lock.yaml` with EPERM; packages still install, and generating the
-  lockfile in `/tmp` and copying it back works around it). A fresh clone on
-  a normal machine installs normally.
+- Fresh-clone check on this VM is PARTIALLY BLOCKED. What worked in a fresh
+  clone (10 Dec night): `git clone` works, `pnpm install` works (8.2s),
+  frontend `pnpm run build` works. What failed: `prisma migrate deploy` /
+  `prisma db seed` / `prisma generate` fail because the Prisma CLI tries to
+  download engine files from binaries.prisma.sh through Node's fetch and
+  the VM egress proxy resets the connection (`Error: aborted`, `code:
+  'ECONNRESET'`, and `request to .../libquery_engine.so.node.sha256 failed,
+  reason: socket hang up`). Pointing `PRISMA_SCHEMA_ENGINE_BINARY` /
+  `PRISMA_QUERY_ENGINE_BINARY` at the cached engines in
+  `~/.cache/prisma` made `migrate deploy` work in the main repo ("No pending
+  migrations to apply") but not in the fresh clone, where the CLI still
+  tries to fetch the query-engine checksum. The same failure mode hit the
+  Phase 0 scaffold (worked around by manually downloading the engines).
+  The app itself is unaffected: backend tests 51/51, frontend tests 10/10,
+  and the running servers all work in the main repo, because
+  `@prisma/client` uses the locally installed query-engine binary. A
+  reviewer on a normal machine downloads the engines normally. Also found
+  during the fresh-clone check and FIXED: the README's setup commands
+  `pnpm --filter backend prisma migrate dev` / `prisma db seed` are wrong —
+  pnpm looks for a script named "prisma" and fails
+  (`ERR_PNPM_RECURSIVE_RUN_NO_SCRIPT`); the README now uses
+  `pnpm --filter backend exec prisma migrate dev` /
+  `pnpm --filter backend exec prisma db seed`.
+- The pnpm lockfile EPERM quirk (`pnpm install` on the `/home/hatch`
+  overlay fails writing `pnpm-lock.yaml` with EPERM; packages still
+  install, and generating the lockfile in `/tmp` and copying it back works
+  around it) did not appear in the fresh clone under
+  `~/workspace/.freshclone-check` (install completed cleanly there); the
+  `/tmp` tmpfs (512 MB) filled up during the first fresh-clone attempt and
+  caused an `ENOSPC` failure, so the check was moved off `/tmp`.
 
 ## Before submission
 
