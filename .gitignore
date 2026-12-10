@@ -6,4 +6,33 @@ test.db
 test.db-journal
 dist
 coverage
+# Markdown Files/ is planning context (PRD, stack, architecture docs, agent README).
+# Local only, never committed, never pushed.
 Markdown Files/
+
+# Assessment PDF and any PDF — never committed.
+*.pdf
+**/incubyte-assessment*.pdf
+Event Ticket Booking System Incubyte Assessment.pdf
+incubyte-assessment-event-ticket-booking.pdf
+
+# Secrets and credentials — never committed.
+.env*
+!.env.example
+.env.local
+.env.*.local
+*.pem
+*.key
+*.keystore
+id_rsa*
+credentials*
+*secret*
+
+# Databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# OS files
+.DS_Store

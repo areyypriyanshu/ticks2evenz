@@ -1,6 +1,6 @@
 # Planning sessions — index (10 Dec 2026)
 
-This file is an INDEX only. It is not the full AI chat history. The full, unedited exports of these sessions must be added to this folder before submission, per the assessment rules in `prompts/README.md`.
+This file is an INDEX only. It is not the full AI chat history. The full, unedited exports of these sessions now exist in this folder: `muse-incubyte-chat.md` (the Incubyte assessment side chat, 98 messages, covering sessions 1-10 below plus the build, testing, rename, and prompts work) and `muse-main-chat-incubyte.md` (the main-chat Incubyte planning sessions, 42 messages, 9-10 Dec 2026).
 
 ## Sessions
 

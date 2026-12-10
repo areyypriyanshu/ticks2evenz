@@ -2,8 +2,11 @@
 
 This file is a LOG and INDEX of the build sessions. It is not, by itself, the
 full unedited AI chat history. The full, unedited exports of every session
-listed here must be appended to this folder before submission, per the
-assessment rules in `prompts/README.md`. Do not submit with only this index.
+listed here are now in this folder: `muse-incubyte-chat.md` holds the complete
+side-chat history, including the parent-chat prompts that drove each subagent
+session below (the subagents' full reports are in this file), and
+`muse-main-chat-incubyte.md` holds the main-chat Incubyte planning sessions.
+Do not submit with only this index.
 
 ## Tools used in the build
 
@@ -76,7 +79,7 @@ documented in the architecture notes, not introduced here. No rate limiting
   'ECONNRESET'`, and `request to .../libquery_engine.so.node.sha256 failed,
   reason: socket hang up`). Pointing `PRISMA_SCHEMA_ENGINE_BINARY` /
   `PRISMA_QUERY_ENGINE_BINARY` at the cached engines in
-  `~/.cache/prisma` made `migrate deploy` work in the main repo ("No pending
+  `[LOCAL PATH]/.cache/prisma` made `migrate deploy` work in the main repo ("No pending
   migrations to apply") but not in the fresh clone, where the CLI still
   tries to fetch the query-engine checksum. The same failure mode hit the
   Phase 0 scaffold (worked around by manually downloading the engines).
@@ -90,20 +93,22 @@ documented in the architecture notes, not introduced here. No rate limiting
   (`ERR_PNPM_RECURSIVE_RUN_NO_SCRIPT`); the README now uses
   `pnpm --filter backend exec prisma migrate dev` /
   `pnpm --filter backend exec prisma db seed`.
-- The pnpm lockfile EPERM quirk (`pnpm install` on the `/home/hatch`
+- The pnpm lockfile EPERM quirk (`pnpm install` on the `[LOCAL PATH]`
   overlay fails writing `pnpm-lock.yaml` with EPERM; packages still
-  install, and generating the lockfile in `/tmp` and copying it back works
+  install, and generating the lockfile in `[LOCAL PATH]` and copying it back works
   around it) did not appear in the fresh clone under
-  `~/workspace/.freshclone-check` (install completed cleanly there); the
-  `/tmp` tmpfs (512 MB) filled up during the first fresh-clone attempt and
-  caused an `ENOSPC` failure, so the check was moved off `/tmp`.
+  `[LOCAL PATH]/workspace/.freshclone-check` (install completed cleanly there); the
+  `[LOCAL PATH]` tmpfs (512 MB) filled up during the first fresh-clone attempt and
+  caused an `ENOSPC` failure, so the check was moved off `[LOCAL PATH]`.
 
 ## Before submission
 
 1. Export the full, unedited chat history of every AI session used on this
    assessment, planning sessions included, and add the exports to this
-   folder.
+   folder. **Done** — `muse-incubyte-chat.md` and `muse-main-chat-incubyte.md`.
 2. Check that every session listed in `planning-sessions-index.md` and in
-   this file has a matching full export in this folder.
+   this file has a matching full export in this folder. **Done.**
 3. Redact only credentials, personal information, and local file paths.
+   **Done** — only local paths were redacted (replaced with `[LOCAL PATH]`);
+   no credential values appear anywhere in this folder.
 4. Do not delete or summarise any session.
