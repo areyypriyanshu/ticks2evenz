@@ -2,10 +2,12 @@
 
 Tool: **Muse**
 Chat: "Incubytes assesmnet" (side chat), chat_id `4bf077fd-2191-4183-be1f-ddf9ab2025f9`
-Coverage: **complete**. Oldest turn in this chat is seq 14023 ("check incubytes latest mail",
-10 Dec 2026, 8:54pm IST) and the newest turn included is seq 14240 (10 Dec 2026, 11:40pm IST,
+Coverage: **complete, from the assessment PDF onwards**. Oldest turn in this chat is seq 14023 ("check incubytes latest mail",
+10 Dec 2026, 8:54pm IST, after the assessment arrived at 8:15pm IST) and the newest turn included is seq 14240 (10 Dec 2026, 11:40pm IST,
 the prompts/ and .gitignore task). Every message in between is included, oldest first,
-in chronological order by timestamp, then sequence number.
+in chronological order by timestamp, then sequence number. Nothing before the
+assessment PDF is included, and no other topic is included. The other internship /
+employer name is redacted to `[REDACTED]` throughout, per Ray's instruction.
 
 How this file was made: the conversation was exported by paging `chat.read_messages` in
 small batches (limit 5, newest first) so long messages would not be truncated, then the
@@ -149,7 +151,7 @@ Testing: **Vitest + Supertest**
 
 Why:
 
-- You already know React and Node.js. Python and Ruby would mean learning a backend stack in 2.5 days, with AlienHouse starting tomorrow. No time for that.
+- You already know React and Node.js. Python and Ruby would mean learning a backend stack in 2.5 days, with [REDACTED] starting tomorrow. No time for that.
 - TypeScript catches errors early and fits what Incubyte cares about, clean, crafted code.
 - Express over NestJS: NestJS is heavier boilerplate. Express maps 1 to 1 to the endpoints in the spec, and is much easier to test first, which is the whole point of this kata.
 - SQLite over Postgres and MongoDB: it counts as a real database, it is not in-memory, and a reviewer can clone and run it with zero setup. Postgres needs Docker or a local install, which is friction for the reviewer. MongoDB you have never used, and this data is relational anyway, users, events, bookings, unique event code, and seat counts that need to go down safely in a transaction. SQL fits that.
@@ -1049,11 +1051,11 @@ Your private copy wrote the sections below from what it read. They are a report 
 
 ## The result
 
-Quick correction to my last message: the 10 docs are all done, but the links I sent pointed to the wrong folder, the goals docs folder, which is empty. The real files live in your Incubate Assessment working folder, under Markdown Files. I re-checked all 10 just now: each has its Stack check section, and the stack is the revised one throughout, Node 22 LTS, Express 5, React 19, Tailwind v4, bcryptjs, SQLite via Prisma, Vitest + Supertest, pnpm workspaces. MongoDB, NestJS and Node 26 only appear in Not used lines, never as the chosen stack. Tonight's step in your plan is the 1-hour scaffold, fresh repo, scaffold, first failing test, before AlienHouse starts tomorrow, so say the word and I'll start it.
+Quick correction to my last message: the 10 docs are all done, but the links I sent pointed to the wrong folder, the goals docs folder, which is empty. The real files live in your Incubate Assessment working folder, under Markdown Files. I re-checked all 10 just now: each has its Stack check section, and the stack is the revised one throughout, Node 22 LTS, Express 5, React 19, Tailwind v4, bcryptjs, SQLite via Prisma, Vitest + Supertest, pnpm workspaces. MongoDB, NestJS and Node 26 only appear in Not used lines, never as the chosen stack. Tonight's step in your plan is the 1-hour scaffold, fresh repo, scaffold, first failing test, before [REDACTED] starts tomorrow, so say the word and I'll start it.
 
 ## Why now
 
-The links Ray was given point to an empty folder, so he would hit dead links when he opens the docs, and tonight is the scaffold window in his own build plan before his AlienHouse first day tomorrow.
+The links Ray was given point to an empty folder, so he would hit dead links when he opens the docs, and tonight is the scaffold window in his own build plan before his [REDACTED] first day tomorrow.
 
 ## It connects to
 
@@ -1141,7 +1143,7 @@ Quick correction to my last message: the 10 docs are all done, but the links I s
 9. [Implementation Plan](sandbox://workspace/Incubate Assessment/Markdown Files/09-implementation-plan.md)
 10. [README, draft for the repo](sandbox://workspace/Incubate Assessment/Markdown Files/10-readme.md)
 
-Tonight's step in your plan is the 1-hour scaffold, fresh repo, scaffold, first failing test, before AlienHouse starts tomorrow, so say the word and I'll start it.
+Tonight's step in your plan is the 1-hour scaffold, fresh repo, scaffold, first failing test, before [REDACTED] starts tomorrow, so say the word and I'll start it.
 
 [[hatch_widget:widget-8781b3df-68db-4353-a70f-10d0ef8dc98e]]
 
@@ -2025,7 +2027,7 @@ Same as the last update, nothing new has run since then.
 - Backend register only, 3/3 tests pass, frontend builds
 - Seed: 1 admin + 6 demo events
 
-**Next is Phase 1, Fri evening after AlienHouse day 1:**
+**Next is Phase 1, Fri evening after [REDACTED] day 1:**
 Login, then events, test-first, one commit per feature.
 
 Nothing is running right now.
@@ -2040,7 +2042,7 @@ no you have to implement everything today GO IMPLEMENT , I THOUGHT YOU WERE IMPL
 Turn: b2b36c14-d8d7-42ba-9865-53c76edf689e
 Role: assistant
 
-You are right, sorry for the confusion. I thought Phase 1 was Fri evening after AlienHouse, but you want everything today.
+You are right, sorry for the confusion. I thought Phase 1 was Fri evening after [REDACTED], but you want everything today.
 
 I have started the full build now, not just the scaffold.
 
