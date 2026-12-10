@@ -52,7 +52,7 @@ function Header() {
           to="/"
           className="text-lg font-semibold text-neutral focus:outline-2 focus:outline-accent"
         >
-          Event Tickets
+          ticks2evenz
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1">
           <Link to="/" className={linkClass(location.pathname === "/")}>

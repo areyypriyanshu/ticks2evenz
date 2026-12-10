@@ -1,8 +1,8 @@
-# Event Ticket Booking System
+# ticks2evenz — Event Ticket Booking System
 
 ## Project
 
-A full-stack Event Ticket Booking System, built test-first for the Incubyte Software Craftsperson Apprenticeship take-home (TDD Kata).
+**ticks2evenz** is a full-stack Event Ticket Booking System, built test-first for the Incubyte Software Craftsperson Apprenticeship take-home (TDD Kata).
 
 Users register and log in, browse upcoming events, search and filter them, book tickets, view their bookings, and cancel their own bookings before the event starts. Admins create, update, and delete events, and add seats.
 

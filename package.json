@@ -5,7 +5,7 @@
     "@eslint/js": "^9.0.0",
     "typescript-eslint": "^8.0.0"
   },
-  "name": "event-ticket-booking",
+  "name": "ticks2evenz",
   "packageManager": "pnpm@10.34.9",
   "private": true,
   "scripts": {
