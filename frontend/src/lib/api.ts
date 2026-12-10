@@ -5,14 +5,36 @@ const API_BASE = "/api";
 /** Error thrown by apiFetch, carrying the backend's message and status. */
 export class ApiError extends Error {
   status: number;
+  /** Field-level validation errors from a 400 response, if any. */
+  fieldErrors?: Record<string, string>;
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, fieldErrors?: Record<string, string>) {
     super(message);
     this.status = status;
+    this.fieldErrors = fieldErrors;
   }
 }
 
 type ApiOptions = Omit<RequestInit, "body"> & { body?: unknown };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function readFieldErrors(data: unknown): Record<string, string> | undefined {
+  if (!isRecord(data) || !isRecord(data.errors)) return undefined;
+  const errors: Record<string, string> = {};
+  for (const [key, value] of Object.entries(data.errors)) {
+    if (typeof value === "string") errors[key] = value;
+  }
+  return Object.keys(errors).length > 0 ? errors : undefined;
+}
+
+function readMessage(data: unknown): string {
+  if (isRecord(data) && typeof data.error === "string") return data.error;
+  if (isRecord(data) && typeof data.message === "string") return data.message;
+  return "Something went wrong. Please try again.";
+}
 
 /**
  * Fetch wrapper for the backend API. Adds the JWT as a Bearer header when
@@ -46,11 +68,7 @@ export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promi
   }
 
   if (!response.ok) {
-    const message =
-      typeof data === "object" && data !== null && "message" in data && typeof data.message === "string"
-        ? data.message
-        : "Something went wrong. Please try again.";
-    throw new ApiError(response.status, message);
+    throw new ApiError(response.status, readMessage(data), readFieldErrors(data));
   }
 
   return data as T;
