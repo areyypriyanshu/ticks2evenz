@@ -228,10 +228,15 @@ describe("PUT /api/events/:id", () => {
     const admin = await makeAdmin();
     const user = await makeUser();
     const event = await makeEvent({ seatsAvailable: 10 });
-    await request(app)
-      .post(`/api/events/${event.id}/book`)
-      .set("Authorization", `Bearer ${user.token}`)
-      .send({ tickets: 4 });
+    // 4 tickets sold, 6 seats left (booking created directly: the book
+    // endpoint does not exist yet at this point in the history).
+    await prisma.booking.create({
+      data: { userId: user.id, eventId: event.id, tickets: 4, totalPrice: 1996 },
+    });
+    await prisma.event.update({
+      where: { id: event.id },
+      data: { seatsAvailable: 6 },
+    });
 
     const res = await request(app)
       .put(`/api/events/${event.id}`)
@@ -244,10 +249,13 @@ describe("PUT /api/events/:id", () => {
     const admin = await makeAdmin();
     const user = await makeUser();
     const event = await makeEvent({ seatsAvailable: 10 });
-    await request(app)
-      .post(`/api/events/${event.id}/book`)
-      .set("Authorization", `Bearer ${user.token}`)
-      .send({ tickets: 4 });
+    await prisma.booking.create({
+      data: { userId: user.id, eventId: event.id, tickets: 4, totalPrice: 1996 },
+    });
+    await prisma.event.update({
+      where: { id: event.id },
+      data: { seatsAvailable: 6 },
+    });
 
     const res = await request(app)
       .put(`/api/events/${event.id}`)
@@ -283,13 +291,15 @@ describe("DELETE /api/events/:id", () => {
     const admin = await makeAdmin();
     const user = await makeUser();
     const event = await makeEvent();
-    const booking = await request(app)
-      .post(`/api/events/${event.id}/book`)
-      .set("Authorization", `Bearer ${user.token}`)
-      .send({ tickets: 2 });
-    await request(app)
-      .post(`/api/bookings/${booking.body.id}/cancel`)
-      .set("Authorization", `Bearer ${user.token}`);
+    await prisma.booking.create({
+      data: {
+        userId: user.id,
+        eventId: event.id,
+        tickets: 2,
+        totalPrice: 998,
+        status: "cancelled",
+      },
+    });
 
     const res = await request(app)
       .delete(`/api/events/${event.id}`)
@@ -301,10 +311,9 @@ describe("DELETE /api/events/:id", () => {
     const admin = await makeAdmin();
     const user = await makeUser();
     const event = await makeEvent();
-    await request(app)
-      .post(`/api/events/${event.id}/book`)
-      .set("Authorization", `Bearer ${user.token}`)
-      .send({ tickets: 2 });
+    await prisma.booking.create({
+      data: { userId: user.id, eventId: event.id, tickets: 2, totalPrice: 998 },
+    });
 
     const res = await request(app)
       .delete(`/api/events/${event.id}`)
