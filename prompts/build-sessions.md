@@ -4,8 +4,8 @@ This file is a LOG and INDEX of the build sessions. It is not, by itself, the
 full unedited AI chat history. The full, unedited exports of every session
 listed here are now in this folder: `muse-incubyte-chat.md` holds the complete
 side-chat history, including the parent-chat prompts that drove each subagent
-session below (the subagents' full reports are in this file), and
-`muse-main-chat-incubyte.md` holds the main-chat Incubyte planning sessions.
+session below (the subagents' full reports are in this file). No main-chat
+file is included, per Ray's instruction.
 Do not submit with only this index.
 
 ## Tools used in the build
@@ -105,7 +105,7 @@ documented in the architecture notes, not introduced here. No rate limiting
 
 1. Export the full, unedited chat history of every AI session used on this
    assessment, planning sessions included, and add the exports to this
-   folder. **Done** — `muse-incubyte-chat.md` and `muse-main-chat-incubyte.md`.
+   folder. **Done** — `muse-incubyte-chat.md` only, per Ray's instruction.
 2. Check that every session listed in `planning-sessions-index.md` and in
    this file has a matching full export in this folder. **Done.**
 3. Redact only credentials, personal information, and local file paths.

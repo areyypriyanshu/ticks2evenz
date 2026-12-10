@@ -8,7 +8,7 @@ Rules from the assessment: include every session used on this assessment. Do not
 
 - `muse-incubyte-chat.md` — **full history of the Incubyte assessment side chat** ("Incubytes assesmnet"), tool: Muse. 98 messages, 10 Dec 2026, from the assessment mail check (8:54pm IST, after the assessment arrived at 8:15pm IST) through planning, the pre-build audit, scaffold, full build, aggressive independent testing, the rename to ticks2evenz, and the prompts/ and .gitignore work (11:40pm IST). Exported by paging the chat in small batches and reassembling oldest-first. Scope, per Ray: from the assessment PDF onwards only, no other topic. The other internship / employer name is redacted to `[REDACTED]` throughout.
 - No main-chat file is included, per Ray's instruction. Only the side-chat history above is in `prompts/`.
-- `planning-sessions-index.md` — an index of the planning sessions (10 Dec 2026), listing what was asked and decided in each. This index is NOT the history itself; the full, unedited exports are `muse-incubyte-chat.md` and `muse-main-chat-incubyte.md` above.
+- `planning-sessions-index.md` — an index of the planning sessions (10 Dec 2026), listing what was asked and decided in each. This index is NOT the history itself; the full, unedited export is `muse-incubyte-chat.md` above.
 - `build-sessions.md` — a log and index of the build sessions (10 Dec 2026). This log is NOT the history itself. The subagents' full reports are in this file, and the parent-chat prompts that drove them are in `muse-incubyte-chat.md`.
 
 ## Before submission
