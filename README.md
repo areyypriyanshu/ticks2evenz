@@ -8,33 +8,59 @@ Users register and log in, browse upcoming events, search and filter them, book 
 
 Tech stack: Node.js 22 LTS + TypeScript + Express 5 backend, React 19 + TypeScript + Vite + Tailwind CSS v4 frontend, SQLite via Prisma, JWT auth with bcryptjs, Zod validation, Vitest + Supertest tests.
 
-## Setup
+## Setup and run locally
 
-Requirements: Node.js 22 LTS, pnpm (via corepack).
+Short version, verified from a fresh clone on a Mac on 12 Dec 2026. Requirements: Node.js 22 LTS, pnpm via corepack (pinned pnpm 10.34.9, Node 22.24.0 on the build machine).
+
+**1. Clone and install**
 
 ```bash
+git clone https://github.com/areyypriyanshu/ticks2evenz.git
+cd ticks2evenz
 corepack enable
 corepack prepare pnpm@10.34.9 --activate
 pnpm install
 ```
 
-Pinned: pnpm 10.34.9, Node.js 22 LTS (22.24.0 on the build machine).
-
-## Run locally
+**2. Create `backend/.env`**
 
 ```bash
-# Backend, with the database
-pnpm --filter backend exec prisma migrate dev
-pnpm --filter backend exec prisma db seed
-pnpm --filter backend dev
-
-# Frontend, in a second terminal
-pnpm --filter frontend dev
+cp backend/.env.example backend/.env
 ```
 
-Backend runs on `http://localhost:3000`, frontend on `http://localhost:5173`. The frontend proxies `/api` to the backend in development.
+Fill `backend/.env` with your own values, for example:
 
-Environment: copy `backend/.env.example` to `backend/.env` and set `DATABASE_URL`, `JWT_SECRET`, `PORT`, and `SEED_ADMIN_PASSWORD`. No secret is committed. The seed admin is `admin@example.com` (role `ADMIN`); set its password via `SEED_ADMIN_PASSWORD` before running the seed, never in the repo. The seed also creates 6 demo events across concert, conference, sports, and theatre.
+```bash
+DATABASE_URL="file:./dev.db"
+JWT_SECRET="any-long-random-text-you-choose"
+PORT=3000
+SEED_ADMIN_PASSWORD="choose-an-admin-password"
+```
+
+No secret is committed, and `.env` is gitignored. Set `SEED_ADMIN_PASSWORD` before seeding, it becomes the seed admin's password.
+
+**3. Create the database and seed demo data**
+
+```bash
+pnpm --filter backend exec prisma migrate dev
+pnpm --filter backend exec prisma db seed
+```
+
+This creates the SQLite database, 1 admin user (`admin@example.com`, role `ADMIN`), and 6 demo events across concert, conference, sports, and theatre.
+
+**4. Run, in two terminals**
+
+```bash
+# Terminal 1, backend on http://localhost:3000
+pnpm dev:backend
+
+# Terminal 2, frontend on http://localhost:5173
+pnpm dev:frontend
+```
+
+**5. Open the app**
+
+Open http://localhost:5173. Register a new user there, or log in as admin with `admin@example.com` and the `SEED_ADMIN_PASSWORD` you set in step 2. The frontend proxies `/api` to the backend in development, so only the 5173 link is needed in the browser.
 
 ## API
 
