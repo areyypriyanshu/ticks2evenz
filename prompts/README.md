@@ -14,6 +14,6 @@ Rules from the assessment: include every session used on this assessment. Do not
 ## Before submission
 
 1. Export the full, unedited chat history of every AI session used on this assessment, planning sessions included. **Done** — see `muse-incubyte-chat.md`, the assessment side chat, from the assessment PDF onwards. No main-chat file is included, per Ray's instruction.
-2. Check that every session listed in `planning-sessions-index.md` has a matching full export in this folder. **Done** — both files are listed above.
+2. Check that every session listed in `planning-sessions-index.md` has a matching full export in this folder. **Done** — the side-chat history file is listed above.
 3. Redact only credentials, personal information, and local file paths. **Done** — local paths replaced with `[LOCAL PATH]`, and the other internship / employer name redacted to `[REDACTED]` per Ray's instruction; no credential values appear anywhere in this folder.
 4. Do not delete or summarise any session.
