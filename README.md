@@ -69,8 +69,11 @@ The admin event form was exercised through the live API (create, add-seats, upda
 
 ```bash
 pnpm test
+pnpm --filter frontend test
 pnpm --filter backend test -- --coverage
 ```
+
+Backend tests use a separate SQLite test database (`backend/prisma/test.db`). The backend `test` script runs `prisma migrate deploy` against `test.db` first, so a fresh clone needs no manual test-database setup.
 
 Test report — final run, Wed 10 Dec 2026, Node.js 22.24.0, pnpm 10.34.9:
 
